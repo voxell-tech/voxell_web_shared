@@ -8,9 +8,11 @@
   class: "text-xs font-semibold uppercase tracking-wide text-subtle mb-1",
 )[#label]
 
-#let footer() = {
+// `width`: the Tailwind max-width class of its content, so it lines up
+// with the page above it.
+#let footer(width: "max-w-3xl") = {
   html.footer(class: "border-t border-text/10 mt-8")[
-    #html.div(class: "max-w-3xl mx-auto px-4 py-10")[
+    #html.div(class: width + " mx-auto px-4 py-10")[
       #html.a(
         class: "inline-block mb-8 opacity-75 hover:opacity-100 transition-opacity",
         href: links.website,

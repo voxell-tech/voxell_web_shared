@@ -133,6 +133,7 @@
       label: donate-button,
       href: project.at("donate", default: links.opencollective),
       external: true,
+      pinned: true,
     ),
     (
       label: nav-icon("voxell.svg", "Voxell"),
@@ -145,7 +146,12 @@
       "brand",
       default: html.span(class: "font-semibold text-text")[Home],
     ),
-    gap: "gap-3",
+    // `nav-gap` spaces the nav's items: tight by default, for the
+    // project sites' badges; a site of plain words can open it up.
+    gap: project.at("nav-gap", default: "gap-3"),
+    // `chrome-width` widens the nav and footer to match a site whose
+    // pages run wider than the default reading column.
+    width: project.at("chrome-width", default: "max-w-3xl"),
     current: current,
     links: if "nav" in project { (project.nav)(parts) } else {
       project-links(project)
@@ -162,7 +168,7 @@
     class: project.at("main-class", default: "max-w-7xl mx-auto px-4 py-8"),
   )[#body]
 
-  footer()
+  footer(width: project.at("chrome-width", default: "max-w-3xl"))
 
   for src in (
     "/scripts/demo-bootstrap.js",

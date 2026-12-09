@@ -15,6 +15,14 @@
 /* In-page links glide to their target instead of jumping. */
 html { scroll-behavior: smooth; }
 
+/* A rule between groups of nav links (nav.typ's `separator`). */
+.nav-sep {
+    display: block;
+    width: 1px;
+    height: 1.1rem;
+    background: color-mix(in srgb, var(--color-text) 18%, transparent);
+}
+
 /* The nav's shields.io badges, one image per theme (layout.typ). */
 .badge-dark { display: inline-block; }
 .badge-light { display: none; }
