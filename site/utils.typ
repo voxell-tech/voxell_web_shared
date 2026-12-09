@@ -51,11 +51,15 @@
 }
 
 /// Open Graph and Twitter card tags for a page's link previews.
+/// `image-size` (width, height in pixels) lets Discord and others lay
+/// the large image out before fetching it; `image-alt` describes it.
 #let og-tags(
   title: none,
   description: none,
   url: none,
   image: none,
+  image-size: none,
+  image-alt: none,
   type: "website",
   site-name: none,
   locale: none,
@@ -67,6 +71,14 @@
   _og-meta("og:description", description)
   _og-meta("og:url", url)
   _og-meta("og:image", image)
+  if image-size != none {
+    _og-meta("og:image:width", str(image-size.at(0)))
+    _og-meta("og:image:height", str(image-size.at(1)))
+  }
+  if image != none and image.split("?").first().ends-with(".png") {
+    _og-meta("og:image:type", "image/png")
+  }
+  _og-meta("og:image:alt", image-alt)
   _og-meta("og:type", type)
   _og-meta("og:site_name", site-name)
   _og-meta("og:locale", locale)
@@ -75,4 +87,5 @@
   _og-meta("twitter:title", title)
   _og-meta("twitter:description", description)
   _og-meta("twitter:image", image)
+  _og-meta("twitter:image:alt", image-alt)
 }

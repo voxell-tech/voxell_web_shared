@@ -8,6 +8,12 @@
 //   none).
 // - `summary`: the meta description; falls back to the site's.
 // - `noindex`: keep the page out of search results (the 404 page).
+//
+// And from the project (project.typ):
+// - `og-image`: the link preview's picture, 1200x630 unless
+//   `og-image-size` says otherwise; `og-image-alt` describes it.
+// - `theme-color`: the colour a browser's bar, and the side of a Discord
+//   embed, takes; the accent unless set.
 
 #import "@tola/address:0.0.0": url-of
 #import "@tola/site:0.0.0": site
@@ -66,6 +72,10 @@
   html.title(full-title)
   html.meta(name: "description", content: description)
   html.link(rel: "canonical", href: url)
+  html.meta(
+    name: "theme-color",
+    content: project.at("theme-color", default: "#78dce8"),
+  )
   if m.noindex {
     html.meta(name: "robots", content: "noindex")
   }
@@ -74,6 +84,8 @@
     description: description,
     url: url,
     image: site.origin + project.og-image,
+    image-size: project.at("og-image-size", default: (1200, 630)),
+    image-alt: project.at("og-image-alt", default: site.title + ": " + site.description),
     type: "website",
     site-name: site.title,
     locale: "en_US",
