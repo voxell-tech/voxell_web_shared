@@ -43,7 +43,7 @@
 #let _og-meta(prop, content) = {
   if content == none or content == "" { return none }
   let c = to-string(content)
-  if prop.starts-with("og:") {
+  if prop.starts-with("og:") or prop.starts-with("article:") {
     html.elem("meta", attrs: (property: prop, content: c))
   } else {
     html.meta(name: prop, content: c)
@@ -51,6 +51,7 @@
 }
 
 /// Open Graph and Twitter card tags for a page's link previews.
+/// `type: "article"` adds the article tags (published, author, tags).
 /// `image-size` (width, height in pixels) lets Discord and others lay
 /// the large image out before fetching it; `image-alt` describes it.
 #let og-tags(
@@ -64,6 +65,12 @@
   site-name: none,
   locale: none,
   twitter-card: "summary_large_image",
+  // For an `article`: when it was published and last changed (datetimes),
+  // who wrote it, and its tags.
+  published: none,
+  modified: none,
+  author: none,
+  tags: (),
 ) = context {
   if target() != "html" { return }
 
@@ -82,6 +89,13 @@
   _og-meta("og:type", type)
   _og-meta("og:site_name", site-name)
   _og-meta("og:locale", locale)
+  if type == "article" {
+    let iso(d) = if d == none { none } else { d.display("[year]-[month]-[day]") }
+    _og-meta("article:published_time", iso(published))
+    _og-meta("article:modified_time", iso(modified))
+    _og-meta("article:author", author)
+    for tag in tags { _og-meta("article:tag", tag) }
+  }
 
   _og-meta("twitter:card", twitter-card)
   _og-meta("twitter:title", title)

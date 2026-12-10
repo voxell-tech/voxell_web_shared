@@ -8,6 +8,8 @@
 //   none).
 // - `summary`: the meta description; falls back to the site's.
 // - `noindex`: keep the page out of search results (the 404 page).
+// - `date`, `updated`, `author`, `tags`: a page with a `date` is an
+//   article, and says so to link previews.
 //
 // And from the project (project.typ):
 // - `og-image`: the link preview's picture, 1200x630 unless
@@ -86,7 +88,11 @@
     image: site.origin + project.og-image,
     image-size: project.at("og-image-size", default: (1200, 630)),
     image-alt: project.at("og-image-alt", default: site.title + ": " + site.description),
-    type: "website",
+    type: if m.date != none { "article" } else { "website" },
+    published: m.date,
+    modified: m.updated,
+    author: m.author,
+    tags: m.tags,
     site-name: site.title,
     locale: "en_US",
   )

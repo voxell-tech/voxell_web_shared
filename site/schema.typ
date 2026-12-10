@@ -1,7 +1,7 @@
 // The metadata a content page may declare with `tola-meta`. Unknown
 // fields are errors, so add new ones here first.
 
-#import "@tola/schema:0.0.0": literal, nullable, optional, schema, union
+#import "@tola/schema:0.0.0": array-of, literal, nullable, optional, schema, union
 
 // `layouts`: the names of the views a page may pick, the keys of the
 // `views` that build.typ's `build` ends up with.
@@ -22,4 +22,11 @@
   // Overrides the route the file's path gives the page: "/about/" is a
   // directory, "/404.html" is a file.
   permalink: optional(nullable(str), default: none),
+  // For a blog's posts. A page with a `date` is an article: its link
+  // preview says so, and the feed lists it (see build.typ).
+  date: optional(nullable(datetime), default: none),
+  // When the article was last changed.
+  updated: optional(nullable(datetime), default: none),
+  author: optional(nullable(str), default: none),
+  tags: optional(array-of(str), default: ()),
 ))

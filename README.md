@@ -90,6 +90,13 @@ an import map.
 `build(project, views: (name: view))` adds layouts beyond `"page"`
 and `"docs"`; a view is `(project, page, body) => content`.
 
+A blog's pages also take `date`, `updated`, `author` and `tags` in
+`tola-meta`. A page with a `date` is an article to link previews, and
+with `feed: true` in `project.typ` the build writes `/feed.xml` from every
+dated page (full text from the element with id `post-body`) and links it
+from each page's `<head>`. Every view can read all the pages as
+`page.pages`, for an index.
+
 Pages pick a layout with `tola-meta((layout: "docs"))`. The landing
 page uses `site/ui.typ`: `hero`, `button`, `github-button`, `pill`,
 `feature`, `feature-button`, `section-heading`, `cta`, `code-panel`,

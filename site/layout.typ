@@ -197,6 +197,14 @@
         type: "image/x-icon",
       )
       #html.link(rel: "stylesheet", href: url-of-asset("/styles/tailwind.css"))
+      #if project.at("feed", default: false) {
+        html.link(
+          rel: "alternate",
+          type: "application/rss+xml",
+          title: site.title,
+          href: "/feed.xml",
+        )
+      }
       #html.meta(name: "darkreader-lock", content: "")
       // Not deferred: it sets the theme before first paint.
       #html.script("", src: "/scripts/theme.js")
